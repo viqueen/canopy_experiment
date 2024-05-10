@@ -1,0 +1,16 @@
+services:
+  aws-localstack:
+    image: localstack/localstack:3.4.0
+    environment:
+      - SERVICES=cloudformation,iam,ssm
+    ports:
+      - "4566:4566"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "../.tmp/localstack:/var/lib/localstack"
+    networks:
+      - "local"
+
+networks:
+  local:
+    driver: bridge

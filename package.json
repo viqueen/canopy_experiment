@@ -9,13 +9,15 @@
   "workspaces": [
     "_api/web-sdk",
     "_schema",
+    "harness",
     "platform/**",
     "plugins/**"
   ],
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "harness": "yarn workspace @canopy/harness run"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",

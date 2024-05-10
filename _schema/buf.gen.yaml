@@ -1,0 +1,17 @@
+version: v1
+plugins:
+  # go-sdk
+  - plugin: buf.build/protocolbuffers/go
+    out: ../api/go-sdk
+    opt: paths=source_relative
+  - plugin: buf.build/grpc/go
+    out: ../api/go-sdk
+    opt: paths=source_relative
+
+  # web-sdk
+  - plugin: buf.build/bufbuild/es
+    out: ../api/web-sdk/src
+    opt: target=ts
+  - plugin: buf.build/connectrpc/es
+    out: ../api/web-sdk/src
+    opt: target=ts

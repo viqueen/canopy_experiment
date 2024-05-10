@@ -1,0 +1,4 @@
+version: v1
+directories:
+  - platform-protos
+  - plugin-protos

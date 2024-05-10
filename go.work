@@ -1,0 +1,8 @@
+go 1.22.0
+
+use (
+	./_api/go-sdk
+	./_shared/go-sdk
+	./platform/_shared/go-sdk
+	./plugins/_shared/go-sdk
+)

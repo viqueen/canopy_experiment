@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "harness": "yarn workspace @canopy/harness run"
+    "harness": "yarn workspace @canopy/harness run",
+    "schema": "yarn workspace @canopy/schema run"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",

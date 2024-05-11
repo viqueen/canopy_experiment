@@ -16,8 +16,8 @@ const PageLayout = ({
 }: PropsWithChildren & PageLayoutProps) => {
   return (
     <Box sx={{ display: "flex" }}>
-      <TopNavigation data={topNavigation} />
-      <SideNavigation data={sideNavigation} />
+      {topNavigation && <TopNavigation data={topNavigation} />}
+      {sideNavigation && <SideNavigation data={sideNavigation} />}
       <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 5 }}>
         {children}
       </Box>

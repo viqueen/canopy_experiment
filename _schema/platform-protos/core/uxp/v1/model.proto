@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-option go_package = "_api/go-sdk/core/uxp/v1/web;coreUxpWebV1";
+option go_package = "_api/go-sdk/core/uxp/v1;coreUxpV1";
 
-package core.uxp.v1.web;
+// Web
 
 message WebUxp {
   TopNavigation top_navigation = 1;
@@ -27,3 +27,7 @@ message SideNavigationItem {
   string key = 1;
   string title = 2;
 }
+
+// Mobile
+
+message MobileUxp {}

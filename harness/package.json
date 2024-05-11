@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "env:up": "docker-compose up -d",
-    "env:down": "docker-compose down",
-    "env:start": "docker-compose start",
-    "env:stop": "docker-compose stop"
+    "env:up": "docker-compose -f dev-environment.yaml up -d",
+    "env:down": "docker-compose -f dev-environment.yaml down",
+    "env:start": "docker-compose -f dev-environment.yaml start",
+    "env:stop": "docker-compose -f dev-environment.yaml stop"
   }
 }

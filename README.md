@@ -8,13 +8,29 @@
 yarn harness env:up
 ```
 
+## code generation
+
+- generate code
+
+  ```bash
+  yarn schema codegen
+  ```
+
+- build generated code
+
+  ```bash
+  yarn schema sdks
+  ```
+
 ## platform
 
 ### core
 
-```bash
-yarn core:web start
-```
+- start web client
+
+  ```bash
+  yarn core:web start
+  ```
 
 ## plugins
 

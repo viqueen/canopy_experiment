@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "codegen": "bin/codegen.sh"
+    "codegen": "bin/codegen.sh",
+    "sdks": "bin/sdks.sh"
   }
 }

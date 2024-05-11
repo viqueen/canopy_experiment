@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 
-
 _clean() {
   find ../_api/go-sdk -name "*.go" -exec rm -f {} \;
   find ../_api/web-sdk -name "*.ts" -exec rm -f {} \;

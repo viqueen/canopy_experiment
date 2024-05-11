@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
-import { CircularProgress } from "@mui/material";
+import { Alert, CircularProgress } from "@mui/material";
+import { RemoteComponent } from "@paciolan/remote-component";
 import { gateway } from "../gateway";
 
 interface PageContentLoaderProps {
@@ -9,14 +10,26 @@ interface PageContentLoaderProps {
 
 const PageContentLoader = ({ pluginKey, pageKey }: PageContentLoaderProps) => {
   const pageId = `page-content-${pluginKey}-${pageKey}`;
-  const RemoteComponent = React.lazy(
-    () => import(`${gateway.webUiPluginsUrl}/${pluginKey}/${pageKey}/app.js`),
-  );
+  const pageScriptUrl = `${gateway.webUiPluginsUrl}/${pluginKey}/${pageKey}/app.js`;
+
   return (
     <div id={pageId}>
-      <Suspense fallback={<CircularProgress />}>
-        <RemoteComponent />
-      </Suspense>
+      <RemoteComponent
+        url={pageScriptUrl}
+        render={({ err, Component }) => {
+          if (err) {
+            return (
+              <Alert severity="error" variant="filled">
+                {err.message}
+              </Alert>
+            );
+          }
+          if (!Component) {
+            return <CircularProgress />;
+          }
+          return <Component />;
+        }}
+      />
     </div>
   );
 };

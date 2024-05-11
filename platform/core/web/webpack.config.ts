@@ -21,6 +21,13 @@ const config: Configuration & DevConfiguration = {
   target: "web",
   resolve: {
     extensions: [".tsx", ".ts", ".js", ".css", ".scss", ".sass"],
+    alias: {
+      "remote-component.config.js": __dirname + "/remote-component.config.js",
+    },
+    fallback: {
+      http: false,
+      https: false,
+    },
   },
   module: {
     rules: [

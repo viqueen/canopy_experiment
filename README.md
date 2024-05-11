@@ -10,7 +10,11 @@ yarn harness env:up
 
 ## platform
 
-//TODO
+### core
+
+```bash
+yarn core:web start
+```
 
 ## plugins
 

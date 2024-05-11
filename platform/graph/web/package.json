@@ -1,0 +1,10 @@
+{
+  "name": "@canopy/platform-graph-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc -w",
+    "start": "webpack serve"
+  }
+}

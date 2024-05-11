@@ -4,7 +4,9 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import { Configuration, DefinePlugin } from "webpack";
 import { Configuration as DevConfiguration } from "webpack-dev-server";
 
-const gateway = {};
+const gateway = {
+  apiPlatformCoreUrl: "http://localhost:8080/api/platform/core",
+};
 
 const config: Configuration & DevConfiguration = {
   mode: "development",

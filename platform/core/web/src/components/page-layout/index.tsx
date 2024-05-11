@@ -5,8 +5,8 @@ import { SideNavigation } from "./side-navigation";
 import { TopNavigation } from "./top-navigation";
 
 interface PageLayoutProps {
-  topNavigation: CoreUxpV1Model.WebTopNavigation;
-  sideNavigation: CoreUxpV1Model.WebSideNavigation;
+  topNavigation?: CoreUxpV1Model.WebTopNavigation;
+  sideNavigation?: CoreUxpV1Model.WebSideNavigation;
 }
 
 const PageLayout = ({

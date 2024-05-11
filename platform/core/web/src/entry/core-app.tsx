@@ -1,6 +1,7 @@
 import React from "react";
 import { Alert, LinearProgress } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
+import { PageLayout } from "../components";
 import { useConnectApi } from "../context-providers";
 
 const CoreApp = () => {
@@ -21,7 +22,12 @@ const CoreApp = () => {
           {error.message}
         </Alert>
       )}
-      {!isLoading && !error && <div>{JSON.stringify(data)}</div>}
+      {!isLoading && !error && data && (
+        <PageLayout
+          topNavigation={data.webUxp?.topNavigation}
+          sideNavigation={data.webUxp?.sideNavigation}
+        />
+      )}
     </>
   );
 };

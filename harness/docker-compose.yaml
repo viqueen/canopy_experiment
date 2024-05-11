@@ -11,6 +11,17 @@ services:
     networks:
       - "local"
 
+  envoy-proxy:
+    image: envoyproxy/envoy:v1.30.1
+    command: "/usr/local/bin/envoy -c /etc/envoy/envoy.yaml --log-level debug"
+    volumes:
+      - "./envoy/config.yaml:/etc/envoy/envoy.yaml"
+      - "../.tmp/envoy:/etc/envoy"
+    ports:
+      - "8080:8080"
+    networks:
+      - "local"
+
 networks:
   local:
     driver: bridge

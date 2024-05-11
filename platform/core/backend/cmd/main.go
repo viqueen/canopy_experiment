@@ -7,6 +7,7 @@ import (
 	"net"
 	"os"
 	"os/signal"
+	"platform/core/backend/register"
 	"syscall"
 )
 
@@ -29,6 +30,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
+	register.GrpcServices(server)
 
 	log.Printf("platform-core grpc server running on port %d", address)
 	if serveErr := server.Serve(listener); serveErr != nil {

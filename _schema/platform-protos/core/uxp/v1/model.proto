@@ -5,25 +5,25 @@ option go_package = "_api/go-sdk/core/uxp/v1;coreUxpV1";
 // Web
 
 message WebUxp {
-  TopNavigation top_navigation = 1;
-  SideNavigation side_navigation = 2;
+  WebTopNavigation top_navigation = 1;
+  WebSideNavigation side_navigation = 2;
 }
 
-message TopNavigation {
+message WebTopNavigation {
   string title = 1;
 }
 
-message SideNavigation {
-  repeated SideNavigationSection sections = 1;
+message WebSideNavigation {
+  repeated WebSideNavigationSection sections = 1;
 }
 
-message SideNavigationSection {
+message WebSideNavigationSection {
   string key = 1;
   string title = 2;
-  repeated SideNavigationItem items = 3;
+  repeated WebSideNavigationItem items = 3;
 }
 
-message SideNavigationItem {
+message WebSideNavigationItem {
   string key = 1;
   string title = 2;
 }

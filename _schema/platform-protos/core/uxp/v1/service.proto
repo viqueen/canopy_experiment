@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/uxp/v1;coreUxpV1";
+
+import "core/uxp/v1/mobile/mobile_uxp.proto";
+import "core/uxp/v1/web/web_uxp.proto";
+
+
+package core.uxp.v1;
+
+service UxpService {
+  rpc GetWebUxp(GetWebUxpRequest) returns (GetWebUxpResponse) {}
+  rpc GetMobileUxp(GetMobileUxpRequest) returns (GetMobileUxpResponse) {}
+}
+
+message GetWebUxpRequest {}
+
+message GetWebUxpResponse {
+  core.uxp.v1.web.WebUxp web_uxp = 1;
+}
+
+message GetMobileUxpRequest {}
+
+message GetMobileUxpResponse {
+  core.uxp.v1.mobile.MobileUxp mobile_uxp = 1;
+}

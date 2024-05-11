@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/uxp/v1/mobile;coreUxpMobileV1";
+
+package core.uxp.v1.mobile;
+
+message MobileUxp {}

@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/uxp/v1/web;coreUxpWebV1";
+
+package core.uxp.v1.web;
+
+message WebUxp {
+  TopNavigation top_navigation = 1;
+  SideNavigation side_navigation = 2;
+}
+
+message TopNavigation {
+  string title = 1;
+}
+
+message SideNavigation {
+  repeated SideNavigationSection sections = 1;
+}
+
+message SideNavigationSection {
+  string key = 1;
+  string title = 2;
+  repeated SideNavigationItem items = 3;
+}
+
+message SideNavigationItem {
+  string key = 1;
+  string title = 2;
+}

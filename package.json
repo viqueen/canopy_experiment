@@ -19,7 +19,8 @@
     "lint": "eslint .",
     "harness": "yarn workspace @canopy/harness run",
     "schema": "yarn workspace @canopy/schema run",
-    "core:web": "yarn workspace @canopy/platform-core-web run"
+    "core:web": "yarn workspace @canopy/platform-core-web run",
+    "core:backend": "yarn workspace @canopy/platform-core-backend run"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",
@@ -30,6 +31,7 @@
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-react": "^7.34.1",
     "html-webpack-plugin": "^5.6.0",
+    "nodemon": "^3.1.0",
     "prettier": "^3.2.5",
     "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",

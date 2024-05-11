@@ -32,6 +32,11 @@ yarn harness env:up
   yarn core:web start
   ```
 
+- start backend server
+  ```bash
+  yarn core:backend start
+  ```
+
 ## plugins
 
 //TODO

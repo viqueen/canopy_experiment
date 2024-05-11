@@ -1,5 +1,6 @@
 interface Gateway {
   apiPlatformCoreUrl: string;
+  webUiPluginsUrl: string;
 }
 
 declare const __GATEWAY__: Gateway;

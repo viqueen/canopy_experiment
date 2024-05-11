@@ -6,6 +6,7 @@ import { Configuration as DevConfiguration } from "webpack-dev-server";
 
 const gateway = {
   apiPlatformCoreUrl: "http://localhost:8080/api/platform/core",
+  webUiPluginsUrl: "http://localhost:8080/web/ui/plugins",
 };
 
 const config: Configuration & DevConfiguration = {

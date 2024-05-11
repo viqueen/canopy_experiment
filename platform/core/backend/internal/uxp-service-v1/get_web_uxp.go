@@ -14,8 +14,10 @@ func (u uxpService) GetWebUxp(_ context.Context, _ *coreUxpV1.GetWebUxpRequest) 
 			SideNavigation: &coreUxpV1.WebSideNavigation{
 				Sections: []*coreUxpV1.WebSideNavigationSection{
 					{
-						Key:   "platform.core.sidenav.primary",
-						Items: []*coreUxpV1.WebSideNavigationItem{},
+						Key: "platform.core.sidenav.primary",
+						Items: []*coreUxpV1.WebSideNavigationItem{
+							{Key: "platform.core.settings", Title: "Settings"},
+						},
 					},
 				},
 			},

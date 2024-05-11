@@ -3,7 +3,7 @@ module platform/core/backend
 go 1.22.0
 
 require (
-	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
+	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.1.0
 	go.uber.org/zap v1.27.0
 	google.golang.org/grpc v1.63.2
 )

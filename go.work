@@ -4,5 +4,6 @@ use (
 	./_api/go-sdk
 	./_shared/go-sdk
 	./platform/_shared/go-sdk
+	./platform/core/backend
 	./plugins/_shared/go-sdk
 )

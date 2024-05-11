@@ -1,7 +1,8 @@
 import React from "react";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Alert, LinearProgress } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { PageLayout } from "../components";
+import { PageLayout, PageContent } from "../components";
 import { useConnectApi } from "../context-providers";
 
 const CoreApp = () => {
@@ -23,10 +24,23 @@ const CoreApp = () => {
         </Alert>
       )}
       {!isLoading && !error && data && (
-        <PageLayout
-          topNavigation={data.webUxp?.topNavigation}
-          sideNavigation={data.webUxp?.sideNavigation}
-        />
+        <HashRouter>
+          <PageLayout
+            topNavigation={data.webUxp?.topNavigation}
+            sideNavigation={data.webUxp?.sideNavigation}
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={<Navigate to="/pages/platform-home" />}
+              />
+              <Route
+                path="/pages/:pluginKey/:pageKey"
+                element={<PageContent />}
+              />
+            </Routes>
+          </PageLayout>
+        </HashRouter>
       )}
     </>
   );

@@ -6,6 +6,7 @@ import { Configuration as DevConfiguration } from "webpack-dev-server";
 
 const gateway = {
   apiPlatformCoreUrl: "http://localhost:8080/api/platform/core",
+  webUiPluginsUrl: "http://localhost:8080/web/ui/plugins",
 };
 
 const config: Configuration & DevConfiguration = {
@@ -20,6 +21,13 @@ const config: Configuration & DevConfiguration = {
   target: "web",
   resolve: {
     extensions: [".tsx", ".ts", ".js", ".css", ".scss", ".sass"],
+    alias: {
+      "remote-component.config.js": __dirname + "/remote-component.config.js",
+    },
+    fallback: {
+      http: false,
+      https: false,
+    },
   },
   module: {
     rules: [

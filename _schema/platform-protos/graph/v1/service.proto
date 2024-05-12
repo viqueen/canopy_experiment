@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/graph/v1;graphV1";
+
+import "graph/v1/model.proto";
+
+service CollectionDefinitionService {
+  rpc GetCollectionDefinition(GetCollectionDefinitionRequest) returns (GetCollectionDefinitionResponse);
+  rpc ListCollectionDefinitions(ListCollectionDefinitionsRequest) returns (ListCollectionDefinitionsResponse);
+  rpc CreateCollectionDefinition(CreateCollectionDefinitionRequest) returns (CreateCollectionDefinitionResponse);
+  rpc UpdateCollectionDefinition(UpdateCollectionDefinitionRequest) returns (UpdateCollectionDefinitionResponse);
+  rpc DeleteCollectionDefinition(DeleteCollectionDefinitionRequest) returns (DeleteCollectionDefinitionResponse);
+}
+
+message GetCollectionDefinitionRequest {
+  string id = 1;
+}
+
+message GetCollectionDefinitionResponse {
+  CollectionDefinition collection_definition = 1;
+}
+
+message ListCollectionDefinitionsRequest {
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message ListCollectionDefinitionsResponse {
+  repeated CollectionDefinition collection_definitions = 1;
+  int32 total = 2;
+}
+
+message CreateCollectionDefinitionRequest {
+  CollectionDefinition collection_definition = 1;
+}
+
+message CreateCollectionDefinitionResponse {
+  CollectionDefinition collection_definition = 1;
+}
+
+message UpdateCollectionDefinitionRequest {
+  string id = 1;
+  CollectionDefinition collection_definition = 2;
+}
+
+message UpdateCollectionDefinitionResponse {
+  CollectionDefinition collection_definition = 1;
+}
+
+message DeleteCollectionDefinitionRequest {
+  string id = 1;
+}
+
+message DeleteCollectionDefinitionResponse {
+  CollectionDefinition collection_definition = 1;
+}

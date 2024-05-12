@@ -2,8 +2,6 @@ syntax = "proto3";
 
 option go_package = "_api/go-sdk/graph/v1;graphV1";
 
-import "google/protobuf/any.proto";
-
 enum AttributeType {
   ATTRIBUTE_TYPE_UNSPECIFIED = 0;
   ATTRIBUTE_TYPE_STRING = 1;

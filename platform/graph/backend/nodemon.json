@@ -1,0 +1,6 @@
+{
+  "watch": ["cmd", "register", "internal"],
+  "ext": "go",
+  "signal": "SIGTERM",
+  "exec": "go run cmd/main.go"
+}

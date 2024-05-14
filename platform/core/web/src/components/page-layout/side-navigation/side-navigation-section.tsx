@@ -1,5 +1,5 @@
 import React from "react";
-import { CoreUxpV1Model } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
 import {
   Divider,
   List,
@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 
 interface SideNavigationSectionProps {
-  data: CoreUxpV1Model.WebSideNavigationSection;
+  data: CoreUxpV1WebModel.SideNavigationSection;
 }
 
 const SideNavigationSection = ({ data }: SideNavigationSectionProps) => {

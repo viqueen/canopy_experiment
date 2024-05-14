@@ -1,11 +1,11 @@
 import React from "react";
 
-import { CoreUxpV1Model } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
 import { Box, Drawer, Toolbar } from "@mui/material";
 import { SideNavigationSection } from "./side-navigation-section";
 
 interface SideNavigationProps {
-  data: CoreUxpV1Model.WebSideNavigation;
+  data: CoreUxpV1WebModel.SideNavigation;
 }
 
 const drawerWidth = 240;

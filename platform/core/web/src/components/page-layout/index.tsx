@@ -1,12 +1,12 @@
 import React, { PropsWithChildren } from "react";
-import { CoreUxpV1Model } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
 import { Box } from "@mui/material";
 import { SideNavigation } from "./side-navigation";
 import { TopNavigation } from "./top-navigation";
 
 interface PageLayoutProps {
-  topNavigation?: CoreUxpV1Model.WebTopNavigation;
-  sideNavigation?: CoreUxpV1Model.WebSideNavigation;
+  topNavigation?: CoreUxpV1WebModel.TopNavigation;
+  sideNavigation?: CoreUxpV1WebModel.SideNavigation;
 }
 
 const PageLayout = ({

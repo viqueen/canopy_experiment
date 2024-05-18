@@ -16,17 +16,23 @@ import { useConnectApi } from "../../context-providers";
 
 const GraphApp = () => {
   const { graphV1Client } = useConnectApi();
-  const { data, error, isLoading } = useQuery({
+  const { data, error, isLoading, refetch } = useQuery({
     queryKey: ["listCollectionDefinitions"],
     queryFn: async () => {
       return await graphV1Client.listCollectionDefinitions({});
     },
   });
 
+  const collectionDefinitionCreated = async () => {
+    await refetch();
+  };
+
   return (
     <Container maxWidth="lg">
       <Stack direction="column" spacing={2}>
-        <CollectionDefinitionHeader />
+        <CollectionDefinitionHeader
+          dispatch={{ collectionDefinitionCreated }}
+        />
         <>
           {isLoading && <CircularProgress />}
           {!isLoading && error && (

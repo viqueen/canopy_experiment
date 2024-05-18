@@ -1,6 +1,6 @@
 import React from "react";
 import { MuiV1DisplayIcon } from "@canopy/api-web-sdk";
-import { People, Settings, Workspaces } from "@mui/icons-material";
+import { People, Settings, Workspaces, Forest } from "@mui/icons-material";
 import type { SxProps } from "@mui/material";
 import { muiColor } from "./mui-color";
 
@@ -20,6 +20,8 @@ const MUiIcon = ({ icon, sx }: MuiIconProps) => {
       return <Workspaces color={muiColor(icon.color)} sx={sx} />;
     case MuiV1DisplayIcon.IconType.PEOPLE:
       return <People color={muiColor(icon.color)} sx={sx} />;
+    case MuiV1DisplayIcon.IconType.FOREST:
+      return <Forest color={muiColor(icon.color)} sx={sx} />;
   }
 };
 

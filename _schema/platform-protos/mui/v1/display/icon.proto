@@ -12,6 +12,8 @@ enum IconType {
     ICON_TYPE_SETTINGS = 1;
     ICON_TYPE_WORKSPACES = 2;
     ICON_TYPE_PEOPLE = 3;
+    ICON_TYPE_FOREST = 4;
+    ICON_TYPE_INSIGHTS = 5;
 }
 
 message Icon {

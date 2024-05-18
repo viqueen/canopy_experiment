@@ -1,5 +1,6 @@
 import React from "react";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
+import { MUiIcon } from "@canopy/platform-mui-v1-web";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   AppBar,
@@ -30,6 +31,7 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
     >
       <Box>
         <Toolbar variant="dense">
+          {data.logo && <MUiIcon icon={data.logo} />}
           <Typography
             component="a"
             sx={{
@@ -37,6 +39,7 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
               fontFamily: "monospace",
               fontWeight: 700,
               textDecoration: "none",
+              marginLeft: 1,
               marginRight: 2,
               color: theme.palette.text.primary,
             }}

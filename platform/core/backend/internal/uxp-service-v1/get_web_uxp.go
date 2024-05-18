@@ -3,6 +3,7 @@ package uxp_service_v1
 import (
 	coreUxpV1 "_api/go-sdk/core/uxp/v1"
 	coreUxpV1Web "_api/go-sdk/core/uxp/v1/web"
+	muiV1Display "_api/go-sdk/mui/v1/display"
 	appdb "_shared/go-sdk/app-db"
 
 	"context"
@@ -28,6 +29,9 @@ func (service uxpService) GetWebUxp(ctx context.Context, _ *coreUxpV1.GetWebUxpR
 		WebUxp: &coreUxpV1Web.WebUxp{
 			TopNavigation: &coreUxpV1Web.TopNavigation{
 				Title: "@canopy/platform",
+				Logo: &muiV1Display.Icon{
+					Type: muiV1Display.IconType_ICON_TYPE_FOREST,
+				},
 			},
 			SideNavigation: &coreUxpV1Web.SideNavigation{
 				Sections: []*coreUxpV1Web.SideNavigationSection{

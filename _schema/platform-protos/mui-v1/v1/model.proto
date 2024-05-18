@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/mui/v1;muiV1";
+
+import "mui/v1/display/icon.proto";
+
+package mui.v1;
+
+message Display {
+  oneof component {
+    mui.v1.display.Icon icon = 1;
+  }
+}

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/mui/v1/display;muiV1Display";
+
+
+import "mui/v1/display/color.proto";
+
+package mui.v1.display;
+
+enum IconType {
+    ICON_TYPE_UNSPECIFIED = 0;
+    ICON_TYPE_SETTINGS = 1;
+    ICON_TYPE_WORKSPACES = 2;
+    ICON_TYPE_PEOPLE = 3;
+}
+
+message Icon {
+    IconType type = 1;
+    Color color = 2;
+}

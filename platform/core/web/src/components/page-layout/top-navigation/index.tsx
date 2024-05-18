@@ -10,8 +10,6 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { NotificationSection } from "./notification-section";
-import { ProfileSection } from "./profile-section";
 import { SearchSection } from "./search-section";
 import { ThemeSection } from "./theme-section";
 
@@ -34,7 +32,7 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
       }}
     >
       <Box>
-        <Toolbar variant="dense">
+        <Toolbar variant="regular">
           {data.logo && (
             <MUiIcon icon={data.logo} color={MuiV1DisplayColor.Color.PRIMARY} />
           )}
@@ -53,14 +51,12 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
           >
             {data.title}
           </Typography>
-          <IconButton onClick={actions.handleSideNavToggle}>
+          <IconButton onClick={actions.handleSideNavToggle} sx={{ mr: 2 }}>
             <MenuIcon />
           </IconButton>
           <SearchSection />
           <Box sx={{ flexGrow: 1 }}></Box>
           <Box sx={{ flexGrow: 1 }}></Box>
-          <NotificationSection />
-          <ProfileSection />
           <ThemeSection />
         </Toolbar>
       </Box>

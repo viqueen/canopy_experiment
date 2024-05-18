@@ -17,7 +17,7 @@ func Plugin() *corePluginV1.Plugin {
 				Key: fmt.Sprintf("%s.sidenav", pluginId),
 				Item: &corePluginV1Web.WebItem_SideNavigationItem{
 					SideNavigationItem: &coreUxpV1Web.SideNavigationItem{
-						Key:   "graph",
+						Key:   fmt.Sprintf("%s/main", pluginId),
 						Title: "Graph",
 					},
 				},

@@ -19,6 +19,7 @@ const config: Configuration & DevConfiguration = {
     extensions: [".tsx", ".ts", ".js", ".css", ".scss", ".sass"],
   },
   output: {
+    filename: "[name]/app.js",
     libraryTarget: "commonjs",
   },
   externals: {

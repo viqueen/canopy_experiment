@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/graph/v1;graphV1";
+
+import "graph/v1/model.proto";
+
+package graph.v1;
+
+service GraphService {
+  rpc CreateCollectionDefinition(CreateCollectionDefinitionRequest) returns (CreateCollectionDefinitionResponse);
+  rpc GetCollectionDefinition(GetCollectionDefinitionRequest) returns (GetCollectionDefinitionResponse);
+  rpc ListCollectionDefinitions(ListCollectionDefinitionsRequest) returns (ListCollectionDefinitionsResponse);
+}
+
+message CreateCollectionDefinitionRequest {
+  CollectionDefinition definition = 1;
+}
+
+message CreateCollectionDefinitionResponse {
+  CollectionDefinition definition = 1;
+}
+
+message GetCollectionDefinitionRequest {
+  string id = 1;
+}
+
+message GetCollectionDefinitionResponse {
+  CollectionDefinition definition = 1;
+}
+
+message ListCollectionDefinitionsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message ListCollectionDefinitionsResponse {
+  repeated CollectionDefinition definitions = 1;
+}

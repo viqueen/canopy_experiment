@@ -1,5 +1,5 @@
 import React from "react";
-import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel, MuiV1DisplayColor } from "@canopy/api-web-sdk";
 import { MUiIcon } from "@canopy/platform-mui-v1-web";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
@@ -31,7 +31,9 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
     >
       <Box>
         <Toolbar variant="dense">
-          {data.logo && <MUiIcon icon={data.logo} />}
+          {data.logo && (
+            <MUiIcon icon={data.logo} color={MuiV1DisplayColor.Color.PRIMARY} />
+          )}
           <Typography
             component="a"
             sx={{

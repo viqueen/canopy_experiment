@@ -13,6 +13,7 @@ import {
 import { NotificationSection } from "./notification-section";
 import { ProfileSection } from "./profile-section";
 import { SearchSection } from "./search-section";
+import { ThemeSection } from "./theme-section";
 
 interface TopNavigationProps {
   data: CoreUxpV1WebModel.TopNavigation;
@@ -60,6 +61,7 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
           <Box sx={{ flexGrow: 1 }}></Box>
           <NotificationSection />
           <ProfileSection />
+          <ThemeSection />
         </Toolbar>
       </Box>
     </AppBar>

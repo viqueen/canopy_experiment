@@ -34,7 +34,7 @@ const PageLayout = ({
         sx={{
           flexGrow: 1,
           mt: 8,
-          mr: 2,
+          mr: 4,
           ml: 2,
           p: 3,
         }}

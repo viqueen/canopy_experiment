@@ -10,6 +10,9 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import { NotificationSection } from "./notification-section";
+import { ProfileSection } from "./profile-section";
+import { SearchSection } from "./search-section";
 
 interface TopNavigationProps {
   data: CoreUxpV1WebModel.TopNavigation;
@@ -52,6 +55,11 @@ const TopNavigation = ({ data, actions }: TopNavigationProps) => {
           <IconButton onClick={actions.handleSideNavToggle}>
             <MenuIcon />
           </IconButton>
+          <SearchSection />
+          <Box sx={{ flexGrow: 1 }}></Box>
+          <Box sx={{ flexGrow: 1 }}></Box>
+          <NotificationSection />
+          <ProfileSection />
         </Toolbar>
       </Box>
     </AppBar>

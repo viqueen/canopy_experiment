@@ -9,7 +9,6 @@ import {
   Theme,
   Toolbar,
 } from "@mui/material";
-import { drawerWidth } from "../constants";
 import { SideNavigationSection } from "./side-navigation-section";
 
 interface SideNavigationProps {
@@ -18,6 +17,8 @@ interface SideNavigationProps {
     sideNavOpen: boolean;
   };
 }
+
+const drawerWidth = 240;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,

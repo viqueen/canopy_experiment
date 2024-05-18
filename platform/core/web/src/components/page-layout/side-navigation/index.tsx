@@ -8,7 +8,6 @@ import {
   styled,
   Theme,
   Toolbar,
-  useTheme,
 } from "@mui/material";
 import { drawerWidth } from "../constants";
 import { SideNavigationSection } from "./side-navigation-section";

@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
+import { MUiIcon } from "@canopy/platform-mui-v1-web";
 import {
   Divider,
   List,
@@ -22,7 +23,9 @@ const SideNavigationSection = ({ data }: SideNavigationSectionProps) => {
         {data.items.map((item) => (
           <ListItem key={item.key} disableGutters={true} disablePadding={true}>
             <ListItemButton onClick={() => navigate(`/pages/${item.key}`)}>
-              <ListItemIcon />
+              <ListItemIcon>
+                <MUiIcon icon={item.icon} />
+              </ListItemIcon>
               <ListItemText primary={item.title} />
             </ListItemButton>
           </ListItem>

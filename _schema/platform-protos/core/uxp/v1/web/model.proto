@@ -29,5 +29,6 @@ message SideNavigationSection {
 message SideNavigationItem {
   string key = 1;
   string title = 2;
+  mui.v1.display.Icon icon = 3;
 }
 

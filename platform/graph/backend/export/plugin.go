@@ -4,6 +4,7 @@ import (
 	corePluginV1 "_api/go-sdk/core/plugin/v1"
 	corePluginV1Web "_api/go-sdk/core/plugin/v1/web"
 	coreUxpV1Web "_api/go-sdk/core/uxp/v1/web"
+	muiV1Display "_api/go-sdk/mui/v1/display"
 	"fmt"
 )
 
@@ -19,6 +20,9 @@ func Plugin() *corePluginV1.Plugin {
 					SideNavigationItem: &coreUxpV1Web.SideNavigationItem{
 						Key:   fmt.Sprintf("%s/main", pluginId),
 						Title: "Graph",
+						Icon: &muiV1Display.Icon{
+							Type: muiV1Display.IconType_ICON_TYPE_WORKSPACES,
+						},
 					},
 				},
 			},

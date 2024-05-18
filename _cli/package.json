@@ -1,0 +1,8 @@
+{
+  "name": "@canopy/cli",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "mod-tidy": "bin/mod-tidy.sh"
+  }
+}

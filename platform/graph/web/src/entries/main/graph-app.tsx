@@ -8,7 +8,10 @@ import {
   Stack,
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { CollectionDefinitionTable } from "../../components";
+import {
+  CollectionDefinitionHeader,
+  CollectionDefinitionTable,
+} from "../../components";
 import { useConnectApi } from "../../context-providers";
 
 const GraphApp = () => {
@@ -19,19 +22,11 @@ const GraphApp = () => {
       return await graphV1Client.listCollectionDefinitions({});
     },
   });
+
   return (
     <Container maxWidth="lg">
       <Stack direction="column" spacing={2}>
-        <Stack direction="row" spacing={2}>
-          <Button
-            size-="small"
-            variant="contained"
-            color="primary"
-            startIcon={<AddIcon />}
-          >
-            Collection Definition
-          </Button>
-        </Stack>
+        <CollectionDefinitionHeader />
         <>
           {isLoading && <CircularProgress />}
           {!isLoading && error && (

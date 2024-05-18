@@ -1,6 +1,7 @@
 import React, { PropsWithChildren } from "react";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
-import { Box } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import { Box, Button } from "@mui/material";
 import { SideNavigation } from "./side-navigation";
 import { TopNavigation } from "./top-navigation";
 

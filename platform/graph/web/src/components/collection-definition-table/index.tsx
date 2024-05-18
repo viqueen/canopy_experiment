@@ -18,7 +18,7 @@ const CollectionDefinitionTable = ({
     id: definition.id,
     name: definition.name,
   }));
-  return <DataGrid columns={columns} rows={rows} />;
+  return <DataGrid columns={columns} rows={rows} autoHeight={true} />;
 };
 
 export { CollectionDefinitionTable };

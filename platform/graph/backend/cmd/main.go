@@ -11,7 +11,6 @@ import (
 	"log"
 	"os"
 	"os/signal"
-	"platform/core/backend/register"
 	"platform/graph/backend/export"
 	"syscall"
 )
@@ -69,7 +68,7 @@ func startServer() {
 		}
 	}()
 
-	err := server.Start(register.GrpcServices)
+	err := server.Start(export.GrpcServices)
 	if err != nil {
 		panic(err)
 	}

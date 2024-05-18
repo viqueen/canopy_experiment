@@ -9,6 +9,7 @@
   "workspaces": [
     "_api/web-sdk",
     "_schema",
+    "_shared/web-sdk",
     "harness",
     "platform/**",
     "plugins/**"

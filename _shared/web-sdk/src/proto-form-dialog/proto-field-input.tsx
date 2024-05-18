@@ -1,0 +1,29 @@
+import React from "react";
+import { FieldInfo, ScalarType } from "@bufbuild/protobuf";
+import { TextField } from "@mui/material";
+
+interface ProtoFieldInputProps {
+  field: FieldInfo;
+}
+
+const ProtoFieldInput = ({ field }: ProtoFieldInputProps) => {
+  switch (field.kind) {
+    case "scalar":
+      if (field.T === ScalarType.STRING) {
+        return (
+          <TextField
+            key={field.jsonName}
+            label={field.jsonName}
+            name={field.jsonName}
+            required={field.req}
+          />
+        );
+      } else {
+        return null;
+      }
+    default:
+      return null;
+  }
+};
+
+export { ProtoFieldInput };

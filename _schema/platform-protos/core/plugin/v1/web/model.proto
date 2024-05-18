@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/plugin/v1/web;corePluginV1Web";
+
+import "core/uxp/v1/web/model.proto";
+
+package core.plugin.v1.web;
+
+enum WebItemLocation {
+  WEB_ITEM_LOCATION_UNSPECIFIED = 0;
+  WEB_ITEM_LOCATION_SIDE_NAVIGATION = 1;
+}
+
+message WebItem {
+  string key = 1;
+  oneof item {
+    core.uxp.v1.web.SideNavigationItem side_navigation_item = 2;
+  }
+}

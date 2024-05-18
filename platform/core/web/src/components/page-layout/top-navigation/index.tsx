@@ -1,9 +1,9 @@
 import React from "react";
-import { CoreUxpV1Model } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
 import { AppBar, Box, Toolbar, Typography } from "@mui/material";
 
 interface TopNavigationProps {
-  data: CoreUxpV1Model.WebTopNavigation;
+  data: CoreUxpV1WebModel.TopNavigation;
 }
 
 const TopNavigation = ({ data }: TopNavigationProps) => {

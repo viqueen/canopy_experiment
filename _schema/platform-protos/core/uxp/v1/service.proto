@@ -2,7 +2,8 @@ syntax = "proto3";
 
 option go_package = "_api/go-sdk/core/uxp/v1;coreUxpV1";
 
-import "core/uxp/v1/model.proto";
+import "core/uxp/v1/mobile/model.proto";
+import "core/uxp/v1/web/model.proto";
 
 package core.uxp.v1;
 
@@ -14,11 +15,11 @@ service UxpService {
 message GetWebUxpRequest {}
 
 message GetWebUxpResponse {
-  WebUxp web_uxp = 1;
+  core.uxp.v1.web.WebUxp web_uxp = 1;
 }
 
 message GetMobileUxpRequest {}
 
 message GetMobileUxpResponse {
-  MobileUxp mobile_uxp = 1;
+  core.uxp.v1.mobile.MobileUxp mobile_uxp = 1;
 }

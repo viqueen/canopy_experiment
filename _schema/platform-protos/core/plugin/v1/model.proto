@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/plugin/v1;corePluginV1";
+
+import "core/uxp/v1/web/model.proto";
+import "core/plugin/v1/web/model.proto";
+
+package core.plugin.v1;
+
+message Plugin {
+  string id = 1;
+  string key = 2;
+  repeated core.plugin.v1.web.WebItem web_items = 3;
+}
+

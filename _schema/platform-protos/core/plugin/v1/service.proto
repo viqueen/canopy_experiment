@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/core/plugin/v1;corePluginV1";
+
+import "core/plugin/v1/model.proto";
+
+package core.plugin.v1;
+
+service PluginService {
+  rpc CreatePlugin(CreatePluginRequest) returns (CreatePluginResponse);
+  rpc GetPlugin(GetPluginRequest) returns (GetPluginResponse);
+  rpc ListPlugins(ListPluginsRequest) returns (ListPluginsResponse);
+}
+
+message CreatePluginRequest {
+  Plugin plugin = 1;
+}
+
+message CreatePluginResponse {
+  Plugin plugin = 1;
+}
+
+message GetPluginRequest {
+  string id = 1;
+}
+
+message GetPluginResponse {
+  Plugin plugin = 1;
+}
+
+message ListPluginsRequest {}
+
+message ListPluginsResponse {
+  repeated Plugin plugins = 1;
+}

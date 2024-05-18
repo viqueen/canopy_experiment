@@ -33,6 +33,13 @@ static_resources:
                               prefix_rewrite: "/",
                               cluster: platform_core_cluster,
                             }
+                        - match:
+                            { prefix: "/web/ui/plugins/canopy.platform.graph/" }
+                          route:
+                            {
+                              prefix_rewrite: "/",
+                              cluster: platform_graph_web_cluster,
+                            }
                 http_filters:
                   - name: envoy.filters.http.cors
                     typed_config:
@@ -64,3 +71,18 @@ static_resources:
                     socket_address:
                       address: host.docker.internal
                       port_value: 50051
+
+    # PLATFORM-GRAPH-WEB
+    - name: platform_graph_web_cluster
+      connect_timeout: 0.25s
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: platform_graph_web_cluster
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 10001

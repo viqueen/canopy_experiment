@@ -20,7 +20,9 @@
     "harness": "yarn workspace @canopy/harness run",
     "schema": "yarn workspace @canopy/schema run",
     "core:web": "yarn workspace @canopy/platform-core-web run",
-    "core:backend": "yarn workspace @canopy/platform-core-backend run"
+    "core:backend": "yarn workspace @canopy/platform-core-backend run",
+    "graph:web": "yarn workspace @canopy/platform-graph-web run",
+    "graph:backend": "yarn workspace @canopy/platform-graph-backend run"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",

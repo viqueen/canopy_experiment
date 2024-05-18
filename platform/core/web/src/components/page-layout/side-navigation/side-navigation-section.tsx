@@ -1,5 +1,6 @@
 import React from "react";
-import { CoreUxpV1Model } from "@canopy/api-web-sdk";
+import { useNavigate } from "react-router-dom";
+import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
 import {
   Divider,
   List,
@@ -10,16 +11,17 @@ import {
 } from "@mui/material";
 
 interface SideNavigationSectionProps {
-  data: CoreUxpV1Model.WebSideNavigationSection;
+  data: CoreUxpV1WebModel.SideNavigationSection;
 }
 
 const SideNavigationSection = ({ data }: SideNavigationSectionProps) => {
+  const navigate = useNavigate();
   return (
     <>
       <List>
         {data.items.map((item) => (
           <ListItem key={item.key} disableGutters={true} disablePadding={true}>
-            <ListItemButton>
+            <ListItemButton onClick={() => navigate(`/pages/${item.key}`)}>
               <ListItemIcon />
               <ListItemText primary={item.title} />
             </ListItemButton>

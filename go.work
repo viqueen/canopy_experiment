@@ -5,5 +5,6 @@ use (
 	./_shared/go-sdk
 	./platform/_shared/go-sdk
 	./platform/core/backend
+	./platform/graph/backend
 	./plugins/_shared/go-sdk
 )

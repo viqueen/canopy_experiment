@@ -1,16 +1,32 @@
 import React from "react";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
-import { AppBar, Box, Toolbar, Typography } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import {
+  AppBar,
+  Box,
+  IconButton,
+  Toolbar,
+  Typography,
+  useTheme,
+} from "@mui/material";
 
 interface TopNavigationProps {
   data: CoreUxpV1WebModel.TopNavigation;
+  actions: {
+    handleSideNavToggle: () => void;
+  };
 }
 
-const TopNavigation = ({ data }: TopNavigationProps) => {
+const TopNavigation = ({ data, actions }: TopNavigationProps) => {
+  const theme = useTheme();
   return (
     <AppBar
       position="fixed"
-      sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
+      elevation={0}
+      sx={{
+        zIndex: theme.zIndex.drawer + 1,
+        bgcolor: theme.palette.background.default,
+      }}
     >
       <Box>
         <Toolbar variant="dense">
@@ -20,14 +36,17 @@ const TopNavigation = ({ data }: TopNavigationProps) => {
               display: { xs: "flex", md: "flex" },
               fontFamily: "monospace",
               fontWeight: 700,
-              color: "inherit",
               textDecoration: "none",
               marginRight: 2,
+              color: theme.palette.text.primary,
             }}
             href="/"
           >
             {data.title}
           </Typography>
+          <IconButton onClick={actions.handleSideNavToggle}>
+            <MenuIcon />
+          </IconButton>
         </Toolbar>
       </Box>
     </AppBar>

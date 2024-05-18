@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
+import { CoreUxpV1WebModel, MuiV1DisplayColor } from "@canopy/api-web-sdk";
 import { MUiIcon } from "@canopy/platform-mui-v1-web";
 import {
   Divider,
@@ -24,7 +24,10 @@ const SideNavigationSection = ({ data }: SideNavigationSectionProps) => {
           <ListItem key={item.key} disableGutters={true} disablePadding={true}>
             <ListItemButton onClick={() => navigate(`/pages/${item.key}`)}>
               <ListItemIcon>
-                <MUiIcon icon={item.icon} />
+                <MUiIcon
+                  icon={item.icon}
+                  color={MuiV1DisplayColor.Color.SECONDARY}
+                />
               </ListItemIcon>
               <ListItemText primary={item.title} />
             </ListItemButton>

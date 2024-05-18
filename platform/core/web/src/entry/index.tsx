@@ -8,7 +8,7 @@ import { CoreApp } from "./core-app";
 const Core = () => {
   const theme = createTheme({
     palette: {
-      mode: "light",
+      mode: "dark",
     },
   });
   const queryClient = new QueryClient();

@@ -1,4 +1,4 @@
-package register
+package export
 
 import (
 	corePluginV1 "_api/go-sdk/core/plugin/v1"

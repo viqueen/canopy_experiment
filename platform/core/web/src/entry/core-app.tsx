@@ -7,7 +7,6 @@ import { useConnectApi } from "../context-providers";
 
 const CoreApp = () => {
   const { uxpV1Client } = useConnectApi();
-
   const { data, isLoading, error } = useQuery({
     queryKey: ["core.uxp.v1.web"],
     queryFn: async () => {

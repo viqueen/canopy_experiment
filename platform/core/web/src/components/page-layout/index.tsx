@@ -1,7 +1,6 @@
-import React, { PropsWithChildren } from "react";
+import React, { PropsWithChildren, useState } from "react";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
-import AddIcon from "@mui/icons-material/Add";
-import { Box, Button } from "@mui/material";
+import { Box, Fab, Paper } from "@mui/material";
 import { SideNavigation } from "./side-navigation";
 import { TopNavigation } from "./top-navigation";
 
@@ -15,13 +14,33 @@ const PageLayout = ({
   topNavigation,
   sideNavigation,
 }: PropsWithChildren & PageLayoutProps) => {
+  const [sideNavOpen, setSideNavOpen] = useState<boolean>(true);
+  const handleSideNavToggle = () => {
+    setSideNavOpen(!sideNavOpen);
+  };
+
   return (
     <Box sx={{ display: "flex" }}>
-      {topNavigation && <TopNavigation data={topNavigation} />}
-      {sideNavigation && <SideNavigation data={sideNavigation} />}
-      <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 5 }}>
+      {topNavigation && (
+        <TopNavigation data={topNavigation} actions={{ handleSideNavToggle }} />
+      )}
+      {sideNavigation && (
+        <SideNavigation data={{ sideNav: sideNavigation, sideNavOpen }} />
+      )}
+      <Paper
+        component="main"
+        elevation={2}
+        square={false}
+        sx={{
+          flexGrow: 1,
+          mt: 8,
+          mr: 4,
+          ml: 2,
+          p: 3,
+        }}
+      >
         {children}
-      </Box>
+      </Paper>
     </Box>
   );
 };

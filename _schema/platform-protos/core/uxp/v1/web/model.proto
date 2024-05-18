@@ -2,6 +2,7 @@ syntax = "proto3";
 
 option go_package = "_api/go-sdk/core/uxp/v1/web;coreUxpV1Web";
 
+import "mui/v1/display/icon.proto";
 
 package core.uxp.v1.web;
 
@@ -12,6 +13,7 @@ message WebUxp {
 
 message TopNavigation {
   string title = 1;
+  mui.v1.display.Icon logo = 2;
 }
 
 message SideNavigation {
@@ -27,5 +29,6 @@ message SideNavigationSection {
 message SideNavigationItem {
   string key = 1;
   string title = 2;
+  mui.v1.display.Icon icon = 3;
 }
 

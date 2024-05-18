@@ -7,7 +7,7 @@ import (
 	"google.golang.org/grpc"
 	"os"
 	"os/signal"
-	"platform/core/backend/register"
+	"platform/core/backend/export"
 	"syscall"
 )
 
@@ -37,7 +37,7 @@ func main() {
 		}
 	}()
 
-	err := server.Start(register.GrpcServices)
+	err := server.Start(export.GrpcServices)
 	if err != nil {
 		panic(err)
 	}

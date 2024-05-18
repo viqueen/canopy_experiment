@@ -8,6 +8,7 @@
   "type": "module",
   "workspaces": [
     "_api/web-sdk",
+    "_cli",
     "_schema",
     "_shared/web-sdk",
     "harness",
@@ -18,6 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
+    "cli": "yarn workspace @canopy/cli run",
     "harness": "yarn workspace @canopy/harness run",
     "schema": "yarn workspace @canopy/schema run",
     "core:web": "yarn workspace @canopy/platform-core-web run",

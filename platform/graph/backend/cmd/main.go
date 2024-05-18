@@ -2,17 +2,32 @@ package main
 
 import (
 	corePluginV1 "_api/go-sdk/core/plugin/v1"
+	appserver "_shared/go-sdk/app-server"
 	"context"
+	grpczap "github.com/grpc-ecosystem/go-grpc-middleware/logging/zap"
+	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"log"
+	"os"
+	"os/signal"
 	"platform/graph/backend/export"
+	"syscall"
 )
 
 func main() {
-	connection, err := grpc.Dial("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	err := registerPlugin()
 	if err != nil {
-		log.Fatalf("failed to connect to server: %v", err)
+		log.Fatal(err)
+		return
+	}
+	startServer()
+}
+
+func registerPlugin() error {
+	connection, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		return err
 	}
 
 	pluginServiceClient := corePluginV1.NewPluginServiceClient(connection)
@@ -22,8 +37,39 @@ func main() {
 		Plugin: plugin,
 	})
 	if err != nil {
-		log.Fatalf("failed to create plugin: %v", err)
-	} else {
-		log.Printf("plugin created successfully: %v", response)
+		return err
+	}
+	log.Printf("plugin created successfully: %v", response)
+	return nil
+}
+
+func startServer() {
+	zapLogger, _ := zap.NewDevelopment()
+	defer zapLogger.Sync()
+
+	server := appserver.NewGrpcAppServer(appserver.GrpcAppServerConfig{
+		Address: 50061,
+		Name:    "platform-graph",
+		UnaryInterceptors: []grpc.UnaryServerInterceptor{
+			grpczap.UnaryServerInterceptor(zapLogger),
+		},
+		StreamInterceptors: []grpc.StreamServerInterceptor{
+			grpczap.StreamServerInterceptor(zapLogger),
+		},
+	})
+
+	sigs := make(chan os.Signal, 1)
+	signal.Notify(sigs, syscall.SIGTERM)
+	go func() {
+		<-sigs
+		err := server.Close()
+		if err != nil {
+			panic(err)
+		}
+	}()
+
+	err := server.Start(export.GrpcServices)
+	if err != nil {
+		panic(err)
 	}
 }

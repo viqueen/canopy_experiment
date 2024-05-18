@@ -1,7 +1,9 @@
 import { Configuration, DefinePlugin } from "webpack";
 import { Configuration as DevConfiguration } from "webpack-dev-server";
 
-const gateway = {};
+const gateway = {
+  apiPlatformGraphUrl: "http://localhost:8080/api/platform/graph",
+};
 
 const config: Configuration & DevConfiguration = {
   mode: "development",

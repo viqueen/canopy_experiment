@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option go_package = "_api/go-sdk/graph/v1;graphV1";
+
+package graph.v1;
+
+enum AttributeKind {
+  ATTRIBUTE_KIND_UNSPECIFIED = 0;
+  ATTRIBUTE_KIND_STRING = 1;
+}
+
+message AttributeDefinition {
+  string id = 1;
+  string name = 2;
+  AttributeKind kind = 3;
+}
+
+enum RelationKind {
+  RELATION_KIND_UNSPECIFIED = 0;
+  RELATION_KIND_ONE_TO_ONE = 1;
+  RELATION_KIND_ONE_TO_MANY = 2;
+}
+
+message RelationDefinition {
+  string id = 1;
+  string name = 2;
+  string from_collection_id = 3;
+  string to_collection_id = 4;
+  RelationKind kind = 5;
+}
+
+
+message CollectionDefinition {
+  string id = 1;
+  string name = 2;
+  repeated AttributeDefinition attributes = 3;
+  repeated RelationDefinition relations = 4;
+}

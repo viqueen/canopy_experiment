@@ -1,4 +1,6 @@
-interface Gateway {}
+interface Gateway {
+  apiPlatformGraphUrl: string;
+}
 
 declare const __GATEWAY__: Gateway;
 const gateway: Gateway = __GATEWAY__;

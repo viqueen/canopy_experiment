@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { GraphV1Model, GraphV1Service } from "@canopy/api-web-sdk";
+import { CollectionDefinition } from "@canopy/api-web-sdk/dist/graph/v1/model_pb";
+import { CreateCollectionDefinitionRequest } from "@canopy/api-web-sdk/dist/graph/v1/service_pb";
 import { ProtoFormDialog } from "@canopy/shared-web-sdk";
 import AddIcon from "@mui/icons-material/Add";
 import { Button, Stack } from "@mui/material";
@@ -40,9 +42,20 @@ const CollectionDefinitionHeader = ({
 
   const actions = {
     closeDialog: () => setIsDialogOpen(false),
-    submitForm: () => {
-      console.info("** mutation **", mutation);
-      dispatch.collectionDefinitionCreated();
+    submitForm: (form: Record<string, unknown>) => {
+      mutation.mutate(
+        new CreateCollectionDefinitionRequest({
+          definition: new CollectionDefinition(form),
+        }),
+        {
+          onSettled: () => {
+            setIsDialogOpen(false);
+          },
+          onSuccess: () => {
+            dispatch.collectionDefinitionCreated();
+          },
+        },
+      );
     },
   };
 

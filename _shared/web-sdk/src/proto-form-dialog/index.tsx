@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FieldList } from "@bufbuild/protobuf";
 import {
   Button,
@@ -18,11 +18,16 @@ interface ProtoFormDialogProps {
   };
   actions: {
     closeDialog: () => void;
-    submitForm: () => void;
+    submitForm: (form: Record<string, unknown>) => void;
   };
 }
 
 const ProtoFormDialog = ({ data, actions }: ProtoFormDialogProps) => {
+  const [form, setForm] = useState({} as Record<string, unknown>);
+  const handleFieldChange = (field: string, value: unknown) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
   return (
     <Dialog
       open={data.isOpen}
@@ -34,7 +39,11 @@ const ProtoFormDialog = ({ data, actions }: ProtoFormDialogProps) => {
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 2 }}>
           {data.fields.list().map((field, index) => (
-            <ProtoFieldInput key={`field-${index}`} field={field} />
+            <ProtoFieldInput
+              key={`field-${index}`}
+              field={field}
+              onFieldChange={handleFieldChange}
+            />
           ))}
         </Stack>
       </DialogContent>
@@ -43,7 +52,7 @@ const ProtoFormDialog = ({ data, actions }: ProtoFormDialogProps) => {
           Cancel
         </Button>
         <Button
-          onClick={actions.submitForm}
+          onClick={() => actions.submitForm(form)}
           variant="contained"
           color="primary"
         >
@@ -54,4 +63,5 @@ const ProtoFormDialog = ({ data, actions }: ProtoFormDialogProps) => {
   );
 };
 
+export type { ProtoFormDialogProps };
 export { ProtoFormDialog };

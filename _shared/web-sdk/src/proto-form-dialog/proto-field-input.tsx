@@ -4,9 +4,10 @@ import { TextField } from "@mui/material";
 
 interface ProtoFieldInputProps {
   field: FieldInfo;
+  onFieldChange: (field: string, value: unknown) => void;
 }
 
-const ProtoFieldInput = ({ field }: ProtoFieldInputProps) => {
+const ProtoFieldInput = ({ field, onFieldChange }: ProtoFieldInputProps) => {
   switch (field.kind) {
     case "scalar":
       if (field.T === ScalarType.STRING) {
@@ -16,6 +17,7 @@ const ProtoFieldInput = ({ field }: ProtoFieldInputProps) => {
             label={field.jsonName}
             name={field.jsonName}
             required={field.req}
+            onChange={(e) => onFieldChange(field.jsonName, e.target.value)}
           />
         );
       } else {

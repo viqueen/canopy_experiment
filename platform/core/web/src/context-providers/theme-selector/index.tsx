@@ -25,7 +25,7 @@ const ThemeSelectorContext = createContext<ThemeSelector>({
 const useThemeSelector = () => useContext(ThemeSelectorContext);
 
 const ThemeSelectorProvider = ({ children }: PropsWithChildren) => {
-  const [mode, setMode] = useState<PaletteMode>("dark");
+  const [mode, setMode] = useState<PaletteMode>("light");
 
   const theme = createTheme({ palette: { mode } });
 

@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useState } from "react";
 import { CoreUxpV1WebModel } from "@canopy/api-web-sdk";
-import { Box, Fab, Paper } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import { SideNavigation } from "./side-navigation";
 import { TopNavigation } from "./top-navigation";
 

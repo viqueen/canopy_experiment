@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "bin/build.sh",
     "mod-tidy": "bin/mod-tidy.sh"
   }
 }

@@ -1,14 +1,12 @@
 # canopy
 
-## development harness
+## setup
 
-- start environment
+- install dependencies
 
-```bash
-yarn harness env:up
-```
-
-## code generation
+  ```bash
+  yarn
+  ```
 
 - generate code
 
@@ -21,6 +19,31 @@ yarn harness env:up
   ```bash
   yarn schema sdks
   ```
+
+- build all
+
+  ```bash
+  yarn cli build
+  ```
+
+## housekeeping
+
+- format code
+  ```bash
+  yarn format
+  ```
+- lint code
+  ```bash
+  yarn lint
+  ```
+
+## development harness
+
+- start environment
+
+```bash
+yarn harness env:up
+```
 
 ## platform
 

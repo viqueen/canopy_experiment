@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { Alert, CircularProgress } from "@mui/material";
 import { RemoteComponent } from "@paciolan/remote-component";
 import { gateway } from "../gateway";

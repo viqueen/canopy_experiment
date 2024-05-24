@@ -4,7 +4,7 @@
     "jsx": "react",
     "rootDir": "src",
     "outDir": "dist",
-    "declaration": false,
+    "declaration": false
   },
   "include": ["src"]
 }

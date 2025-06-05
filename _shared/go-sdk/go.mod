@@ -2,7 +2,7 @@ module _shared/go-sdk
 
 go 1.22.0
 
-require google.golang.org/grpc v1.63.2
+require google.golang.org/grpc v1.73.0
 
 require (
 	golang.org/x/net v0.25.0 // indirect
